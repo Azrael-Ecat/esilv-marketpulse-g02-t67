@@ -21,9 +21,25 @@ def align_series(instrument_prices, benchmark_prices):
 def calculate_period_return(prices):
     raise NotImplementedError  # Owner: Ilyas
 
-
 def calculate_base_100(prices):
-    raise NotImplementedError  # Owner: Jules
+    """Return each closing price as an index based on 100."""
+    if not prices:
+        raise ValueError("prices must not be empty")
+
+    first_close = float(prices[0]["close"])
+    if first_close == 0:
+        raise ValueError("the first closing price must not be zero")
+
+    result = []
+    for row in prices:
+        value = (float(row["close"]) / first_close) * 100.0
+        result.append({
+            "date": row["date"],
+            "ticker": row["ticker"],
+            "value": value,
+        })
+
+    return result
 
 
 def calculate_relative_performance(instrument_return, benchmark_return):
