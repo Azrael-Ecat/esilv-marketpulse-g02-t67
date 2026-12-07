@@ -2,7 +2,10 @@
 
 
 def index_by_date(prices):
-    raise NotImplementedError  # Owner: Ilyas
+    by_date = {}
+    for row in prices:
+        by_date[row["date"]] = row
+    return by_date
 
 
 def align_series(instrument_prices, benchmark_prices):
