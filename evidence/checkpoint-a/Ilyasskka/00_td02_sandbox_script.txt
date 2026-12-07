@@ -54,49 +54,6 @@ print(f"instruments.json exists  : {(DATA_DIR / 'instruments.json').exists()}")
 print(f"prices.csv exists        : {(DATA_DIR / 'prices.csv').exists()}")
 
 
-# ## 1. Python Foundations Refresher: Lists, Dictionaries & Comprehensions
-# 
-# Before loading files, let's review the fundamental data structures manipulated throughout MarketPulse.
-
-# In[2]:
-
-
-# 1.1 Dictionaries: Key-Value mappings (O(1) access)
-sample_instrument = {
-    "ticker": "AAPL",
-    "name": "Apple Inc.",
-    "currency": "USD",
-    "is_active": True
-}
-
-print("Dictionary keys   :", list(sample_instrument.keys()))
-print("Access by key     :", sample_instrument["name"])
-print("Safe get with def :", sample_instrument.get("exchange", "UNKNOWN"))
-
-
-# In[3]:
-
-
-# 1.2 Lists of Dictionaries: Tabular data representation
-mock_rows = [
-    {"date": "2026-09-01", "ticker": "AAPL", "close": "250.00"},
-    {"date": "2026-09-01", "ticker": "SP500", "close": "6600.00"},
-    {"date": "2026-09-02", "ticker": "AAPL", "close": "251.30"},
-    {"date": "2026-09-02", "ticker": "SP500", "close": "6612.00"},
-]
-
-# Filtering via imperative loop (Beginner pattern):
-aapl_rows_loop = []
-for row in mock_rows:
-    if row["ticker"] == "AAPL":
-        aapl_rows_loop.append(row)
-
-# Filtering via List Comprehension (Pythonic pattern):
-aapl_rows_comp = [row for row in mock_rows if row["ticker"] == "AAPL"]
-
-print(f"Loop filter count : {len(aapl_rows_loop)}")
-print(f"Comp filter count : {len(aapl_rows_comp)}")
-assert aapl_rows_loop == aapl_rows_comp, "Both patterns must yield identical results!"
 
 
 # ## 2. Inspecting and Loading JSON (`instruments.json`)
@@ -159,23 +116,6 @@ for key, val in prices[0].items():
     print(f"  {key:8s} -> {val} (type: {type(val).__name__})")
 
 
-# ### ⚠️ The Critical CSV Trap: Values Arrive as Text (`str`)!
-# 
-# Notice that `prices[0]['close']` is the string `'250.00'`, **NOT** a float!
-# 
-# Let's see what happens if we attempt mathematical operations on raw CSV values:
-
-# In[7]:
-
-
-raw_close = prices[0]["close"]
-
-# 1. String concatenation trap:
-print(f"String concatenation : raw_close + '10' = {raw_close + '10'}  <-- INCORRECT!")
-
-# 2. Explicit conversion to float:
-converted_close = float(raw_close)
-print(f"Numerical addition   : converted_close + 10 = {converted_close + 10.0:.2f}  <-- CORRECT!")
 
 
 # ## 4. Filtering Observations by Ticker
