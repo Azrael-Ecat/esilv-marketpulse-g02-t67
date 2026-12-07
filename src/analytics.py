@@ -22,7 +22,16 @@ def align_series(instrument_prices, benchmark_prices):
 
 
 def calculate_period_return(prices):
-    raise NotImplementedError  # Owner: Ilyas
+    if not prices:
+        raise ValueError("liste de prix vide")
+
+    first_close = float(prices[0]["close"])
+    last_close = float(prices[-1]["close"])
+
+    if first_close == 0:
+        raise ValueError("le premier cours de clôture ne peut pas être zéro")
+
+    return ((last_close / first_close) - 1.0) * 100.0
 
 def calculate_base_100(prices):
     """Return each closing price as an index based on 100."""
