@@ -9,6 +9,7 @@ CANONICAL_TO_YAHOO = {
 
 
 def fetch_yahoo_prices(canonical_ticker, lookback="1mo", interval="1d"):
+    """Fetch Yahoo Finance prices and return canonical rows sorted by date."""
     if canonical_ticker not in CANONICAL_TO_YAHOO:
         raise ValueError(f"Ticker canonique inconnu : {canonical_ticker}")
 
@@ -17,7 +18,7 @@ def fetch_yahoo_prices(canonical_ticker, lookback="1mo", interval="1d"):
         period=lookback,
         interval=interval,
     )
-
+    raw = raw.dropna(subset=["Close"])
     if raw.empty:
         raise ValueError(f"Aucune donnée Yahoo Finance pour {canonical_ticker}")
 
