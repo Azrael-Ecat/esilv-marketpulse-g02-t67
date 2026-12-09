@@ -430,3 +430,175 @@ def render_kpis(snapshot, is_dark):
             ),
         ],
     )
+
+
+def create_app():
+    """Create the Dash app from a single snapshot; the callback switches the theme and shows or hides the benchmark."""
+    snapshot = build_market_snapshot()
+
+    app = Dash(__name__, title="MarketPulse Dashboard")
+
+    app.layout = html.Div(
+        id="page-wrapper",
+        style={
+            "fontFamily": "Segoe UI, Inter, -apple-system, sans-serif",
+            "backgroundColor": THEMES["dark"]["page_bg"],
+            "color": THEMES["dark"]["text_primary"],
+            "minHeight": "100vh",
+            "padding": "36px 20px",
+            "transition": "background-color 0.3s ease",
+        },
+        children=[
+            html.Div(
+                style={"maxWidth": "1200px", "margin": "0 auto"},
+                children=[
+                    html.Div(
+                        id="header-container",
+                        children=render_header(snapshot, is_dark=True),
+                    ),
+                    html.Div(
+                        style={
+                            "display": "flex",
+                            "alignItems": "center",
+                            "gap": "20px",
+                            "marginBottom": "28px",
+                        },
+                        children=[
+                            html.Button(
+                                THEMES["dark"]["btn_text"],
+                                id="theme-toggle-btn",
+                                n_clicks=1,
+                                style={
+                                    "backgroundColor": THEMES["dark"]["btn_bg"],
+                                    "color": THEMES["dark"]["btn_color"],
+                                    "border": THEMES["dark"]["btn_border"],
+                                    "padding": "10px 18px",
+                                    "borderRadius": "8px",
+                                    "cursor": "pointer",
+                                    "fontWeight": "600",
+                                    "fontSize": "14px",
+                                    "boxShadow": "0 2px 4px rgba(0,0,0,0.1)",
+                                    "transition": "all 0.2s ease-in-out",
+                                },
+                            ),
+                            dcc.Checklist(
+                                id="visible-series",
+                                options=[
+                                    {"label": "Benchmark", "value": "benchmark"},
+                                ],
+                                value=["benchmark"],
+                                labelStyle={"color": THEMES["dark"]["text_primary"]},
+                            ),
+                        ],
+                    ),
+                    html.Div(
+                        id="kpis-container",
+                        children=render_kpis(snapshot, is_dark=True),
+                    ),
+                    html.Div(
+                        id="chart-card",
+                        style={
+                            "backgroundColor": THEMES["dark"]["card_bg"],
+                            "padding": "24px",
+                            "borderRadius": "10px",
+                            "boxShadow": THEMES["dark"]["card_shadow"],
+                            "border": THEMES["dark"]["card_border"],
+                            "transition": "all 0.3s ease",
+                        },
+                        children=[
+                            dcc.Graph(
+                                id="base-100-comparison-chart",
+                                figure=create_base_100_figure(
+                                    snapshot,
+                                    is_dark=True,
+                                    show_benchmark=True,
+                                ),
+                                config={"displayModeBar": False},
+                            ),
+                        ],
+                    ),
+                ],
+            ),
+        ],
+    )
+
+    @app.callback(
+        Output("page-wrapper", "style"),
+        Output("header-container", "children"),
+        Output("kpis-container", "children"),
+        Output("chart-card", "style"),
+        Output("base-100-comparison-chart", "figure"),
+        Output("theme-toggle-btn", "children"),
+        Output("theme-toggle-btn", "style"),
+        Output("visible-series", "labelStyle"),
+        Input("theme-toggle-btn", "n_clicks"),
+        Input("visible-series", "value"),
+        prevent_initial_call=True,
+    )
+    def toggle_theme(n_clicks, selected_values):
+        is_dark = n_clicks % 2 == 1
+        show_benchmark = "benchmark" in (selected_values or [])
+        t = THEMES["dark" if is_dark else "light"]
+
+        page_style = {
+            "fontFamily": "Segoe UI, Inter, -apple-system, sans-serif",
+            "backgroundColor": t["page_bg"],
+            "color": t["text_primary"],
+            "minHeight": "100vh",
+            "padding": "36px 20px",
+            "transition": "background-color 0.3s ease",
+        }
+
+        header_ui = render_header(snapshot, is_dark)
+        kpis_ui = render_kpis(snapshot, is_dark)
+
+        chart_card_style = {
+            "backgroundColor": t["card_bg"],
+            "padding": "24px",
+            "borderRadius": "10px",
+            "boxShadow": t["card_shadow"],
+            "border": t["card_border"],
+            "transition": "all 0.3s ease",
+        }
+
+        button_style = {
+            "backgroundColor": t["btn_bg"],
+            "color": t["btn_color"],
+            "border": t["btn_border"],
+            "padding": "10px 18px",
+            "borderRadius": "8px",
+            "cursor": "pointer",
+            "fontWeight": "600",
+            "fontSize": "14px",
+            "boxShadow": "0 2px 4px rgba(0,0,0,0.1)",
+            "transition": "all 0.2s ease-in-out",
+        }
+
+        fig = create_base_100_figure(
+            snapshot,
+            is_dark,
+            show_benchmark,
+        )
+
+        return (
+            page_style,
+            header_ui,
+            kpis_ui,
+            chart_card_style,
+            fig,
+            t["btn_text"],
+            button_style,
+            {"color": t["text_primary"]},
+        )
+
+    return app
+
+
+def main():
+    app = create_app()
+    print("MarketPulse Dashboard ready on http://127.0.0.1:8050")
+    app.run(debug=False, host="127.0.0.1", port=8050)
+
+
+if __name__ == "__main__":
+    main()
