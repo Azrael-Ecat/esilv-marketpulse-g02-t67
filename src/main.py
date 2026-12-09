@@ -11,6 +11,7 @@ from src.analytics import (
     calculate_base_100,
     calculate_relative_performance,
 )
+from src.providers.yahoo_provider import fetch_yahoo_prices
 
 DATA_DIR = Path("data/sample")
 
@@ -19,7 +20,7 @@ DATA_DIR = Path("data/sample")
 # Parsing YAML is optional and is not required by the 18-hour lab sequence.
 LOOKBACK_LABEL = "1 month"
 INTERVAL_LABEL = "Daily"
-PROVIDER_LABEL = "CSV"
+PROVIDER = "yahoo"   # "yahoo" or "csv"
 
 def get_first_date(prices):
     return prices[0]["date"]
@@ -69,23 +70,29 @@ def display_market_summary(asset, prices, show_currency=True):
 
 def main():
     instruments = load_instruments()
-    prices = load_prices()
 
     instrument = instruments["instrument"]
     benchmark = instruments["benchmark"]
 
-    instrument_prices = filter_prices(prices, instrument["ticker"])
-    benchmark_prices = filter_prices(prices, benchmark["ticker"])
+    if PROVIDER == "yahoo":
+        instrument_prices = fetch_yahoo_prices(instrument["ticker"])
+        benchmark_prices = fetch_yahoo_prices(benchmark["ticker"])
+    else:
+        prices = load_prices()
+        instrument_prices = filter_prices(prices, instrument["ticker"])
+        benchmark_prices = filter_prices(prices, benchmark["ticker"])
 
     print("=== MarketPulse ===")
     print("Market configuration")
     print(f"Period   : {LOOKBACK_LABEL}")
     print(f"Interval : {INTERVAL_LABEL}")
-    print(f"Provider : {PROVIDER_LABEL}")
+    print(f"Provider : {PROVIDER}")
     print()
+
     print("Instrument")
     display_market_summary(instrument, instrument_prices)
     print()
+
     print("Benchmark")
     display_market_summary(benchmark, benchmark_prices, show_currency=False)
 
