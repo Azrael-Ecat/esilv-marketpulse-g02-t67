@@ -1,5 +1,6 @@
-# External dependencies will be added progressively during the labs.
-yfinance
-dash
-plotly
-# TD01/TD02 intentionally use only the Python standard library.
+# Direct dependencies of MarketPulse, with the versions tested for the release.
+# The standard library (csv, json, pathlib, sys) needs no installation.
+# blpapi is not required: the reproducible path is the APPROVED_SAMPLE mode.
+dash==4.5.2
+plotly==7.2.0
+yfinance==1.8.0
