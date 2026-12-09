@@ -127,9 +127,9 @@ Clean environment test: the release branch was cloned into a new folder, install
 
 | Member | Main contributions |
 |---|---|
-| Enzo Catheline (@Azrael-Ecat) | team baseline (#1), provider label (#2), analytics module stubs, `align_series` and terminal integration (#11), Bloomberg field mapping (#16), Bloomberg provider (#17), release (TD12); reviews of #3, #6, #12, #18; integration and merges |
-| Ilyas kabchi (@Ilyasskka) | market metadata (#3), `index_by_date` and `calculate_period_return` (#11), shared market snapshot (#18); reviews of #11, #17, #19 |
-| Jules Nguyen-Khoa-Man (@Jules594) | How to run and TEAM.md (#7), `calculate_base_100` and `calculate_relative_performance` (#11), Yahoo Finance provider (#12), Dash dashboard (#19); review of #16 |
+| Enzo Catheline (@Azrael-Ecat) | team baseline (#1), provider label (#2), analytics module stubs, `align_series` and terminal integration (#11), Bloomberg field mapping (#16), Bloomberg provider (#17), release (TD12); reviews of #3, #4, #6, #12, #14, #15, #18; integration and merges |
+| Ilyas kabchi (@Ilyasskka) | market metadata (#3), `index_by_date` and `calculate_period_return` (#11), shared market snapshot (#18); reviews of #1, #2, #7, #8, #10, #11, #17, #19 |
+| Jules Nguyen-Khoa-Man (@Jules594) | How to run and TEAM.md (#7), `calculate_base_100` and `calculate_relative_performance` (#11), Yahoo Finance provider (#12), Dash dashboard (#19); reviews of #5, #9, #13, #16, #20 |
 
 ## Known limitations
 
